@@ -47,3 +47,15 @@ const observer = new IntersectionObserver(entries => {
   });
 },{threshold:0.3});
 cards.forEach(card => observer.observe(card));
+
+document.querySelector("form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.querySelector("input[type='text']").value;
+  const email = document.querySelector("input[type='email']").value;
+  const message = document.getElementById("contactMessage").value;
+
+  const whatsappMessage = `Hi OPTILANA,%0A%0AName: ${name}%0AEmail: ${email}%0AMessage: ${message}`;
+
+  window.open(`https://wa.me/254768973497?text=${whatsappMessage}`, "_blank");
+});
